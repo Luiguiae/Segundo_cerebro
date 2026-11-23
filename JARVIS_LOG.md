@@ -2,6 +2,53 @@
 
 ---
 
+### 2026-11-23 11:20 — gradúa los borradores (rutina cloud semanal)
+
+**Instrucción:** "Jarvis, gradúa los borradores" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
+
+**Acciones:**
+- Confirmados los mismos 4 borradores vigentes vía grep de `estado: borrador` sobre `Conocimiento/`: 2 conceptos (`gestion-del-tiempo`, `rutina-trabajo-enfocada`) + 2 correlaciones (`2026-06-25_agentes-ia--capital-de-contexto`, `2026-06-25_gestion-del-tiempo--capital-de-contexto`). Confirmado vía `git log --since=2026-11-16 -- Conocimiento/` que ninguno de los 4 archivos cambió desde la corrida anterior (sin commits sobre `Conocimiento/` en el período).
+- Buscada en `JARVIS_LOG.md` la entrada más reciente que toca a los 4: `2026-11-16 11:15` (SALTADOS), hace 7 días — dentro de la ventana de 14 días de la regla 3 de "Graduar borradores". Aplicada la regla tal como está escrita hoy, sin corregirla por iniciativa propia (regla 7 de CLAUDE.md) ni adivinar respuesta al post-mortem pendiente.
+
+**Resultados:**
+- `gestion-del-tiempo`, `rutina-trabajo-enfocada`, `2026-06-25_agentes-ia--capital-de-contexto`, `2026-06-25_gestion-del-tiempo--capital-de-contexto`: SALTADOS — intento registrado hace 7 días (`2026-11-16 11:15`).
+- Ningún borrador calificó para revisión en esta corrida → NO se creó archivo en `Inbox/`.
+- `rutina-trabajo-enfocada` sigue con una versión graduada pendiente de aprobación en `Inbox/2026-08-31_1122_borradores-graduados.tmp.md`, sin revisar por Luigui desde hace 84 días.
+
+**Patrón confirmado (sin acción nueva):** 12ª corrida consecutiva (09-07, 09-14, 09-21, 09-28, 10-05, 10-12, 10-19, 10-26, 11-02, 11-09, 11-16, 11-23) que salta los mismos 4 borradores. El último diagnóstico real sigue siendo el del 2026-08-31, hace 84 días.
+
+**Post-mortem:** sigue pendiente — registrado por primera vez en 2026-09-28 11:24 y reconfirmado en cada corrida desde entonces (regla propuesta: un SALTADO no debería resetear la ventana de 14 días de la regla 3). Esta corrida es una rutina cloud sin sesión interactiva — no hay quién confirme el "¿se vuelve regla permanente?". No se adivina ni se escribe la regla; queda pendiente para la próxima sesión interactiva con Luigui.
+
+**ATLAS regenerado:** no aplica — no se tocó `Conocimiento/`
+
+---
+
+### 2026-11-23 11:07 — busca correlaciones (rutina cloud semanal)
+
+**Instrucción:** "Jarvis, busca correlaciones" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
+
+**Acciones:**
+- Confirmado que `Conocimiento/` no tuvo cambios desde la corrida anterior (2026-11-16): mismos 100 conceptos `estado: activo`, mismos 4 en `estado: borrador`/sin `estado`, mismas 29 correlaciones existentes.
+- Reconstruido el conjunto de exclusión con un script Python ad-hoc (no persistido): 29 pares con archivo en `Correlaciones/` + 152 pares únicos extraídos de los 10 `Inbox/*_correlaciones-propuestas.tmp.md` pendientes (2026-08-25 a 2026-11-16, leídos íntegros vía regex) + 154 pares únicos extraídos de todo `JARVIS_LOG.md` = 203 pares únicos excluidos.
+- Mención cruzada literal sigue agotada (0 candidatos nuevos desde la corrida del 2026-10-26). Computado el universo completo de pares entre los 100 conceptos activos por tags compartidos, excluyendo los 203 pares ya usados: 1.193 pares no excluidos — 160 con 3 tags compartidos, 1.033 con 2. Priorizado el tier de 3 tags, con empate roto por misma familia primero. Diversificada la selección (máximo 2 apariciones por concepto). Completados los 20 candidatos, todos del tier de 3 tags compartidos.
+- Por cada uno de los 20: leído el archivo completo de ambos conceptos (25 archivos únicos involucrados), redactado el juicio de correlación, aplicada la autocrítica adversarial de las 2 preguntas (¿título reducible a "[A] y [B]"? ¿síntesis ya obtenible leyendo cada uno por separado?).
+
+**Resultados:**
+- 20 candidatos evaluados, **5 sobrevivientes**, 15 descartados.
+- Pares descartados (15), razón dominante: 5 por co-ocurrencia/mismo mecanismo sin contradicción real (`arnes-del-agente`×`legibilidad-de-maquina`, `design-system-como-api-para-agentes`×`ingenieria-agentica`, `espiral-delusional`×`sycophancy-como-riesgo-de-diseno`, `ia-como-filtro-de-entrada`×`senal-anticipada-mercado-laboral`, `impuesto-de-alineacion`×`riesgo-geopolitico-del-modelo`); 2 por síntesis ya resuelta en la propia prosa de uno de los dos (`gobernanza-ia-performativa`×`presupuesto-ia-como-restriccion`, `espectro-autonomia-agente`×`metricas-post-pantalla`); 1 por conexión forzada entre capas no comparables (`arnes-del-agente`×`fabrica-oscura-de-software`); 1 por relación de "escala del mismo mecanismo" (`design-system-como-api-para-agentes`×`orquestacion-de-agentes`); 1 por redundancia de territorio entre archivos del mismo lote (`infraestructura-visible-cuando-falla`×`interdependencia-sistemica`); 5 por menor especificidad frente a una sobreviviente que cubre el mismo territorio con mayor precisión (`condicion-redespliegue`×`juicio-como-trabajo-completo`, `cuello-de-botella-del-flujo`×`espectro-autonomia-agente`, `cuello-de-botella-del-flujo`×`legibilidad-de-maquina`, `engano-emergente-en-agentes-autonomos`×`orquestacion-de-agentes`, `impuesto-de-alineacion`×`limite-de-las-jaulas-digitales`).
+- `Inbox/2026-11-23_1107_correlaciones-propuestas.tmp.md`: creado — 5 propuestas:
+  1. "Las métricas post-pantalla heredan el mismo problema de Goodhart que ya quebró los tests de la fábrica oscura" (`fabrica-oscura-de-software` × `metricas-post-pantalla`)
+  2. "El trabajo que queda cuando los agentes hacen todo lo demás es, según los datos, el que más fatiga produce" (`impuesto-de-verificacion` × `juicio-como-trabajo-completo`)
+  3. "La condición del redespliegue asume que hay un peldaño más arriba — la inversión del sesgo tecnológico muestra que la IA se lo está comiendo primero" (`condicion-redespliegue` × `inversion-sesgo-tecnologico`)
+  4. "La jaula digital falla de dos maneras que ningún parche cruza" (`engano-emergente-en-agentes-autonomos` × `limite-de-las-jaulas-digitales`)
+  5. "El fallo no ilumina el sistema completo — ilumina lo que cada observador puede ver desde su posición" (`infraestructura-visible-cuando-falla` × `visibilidad-relativa-al-observador`)
+- Verificado antes de escribir que los 10 conceptos involucrados existen y están `activo`, y que ninguno de los 5 pares nuevos coincide con un archivo ya en `Correlaciones/` ni con una propuesta ya existente en los 10 `Inbox/*_correlaciones-propuestas.tmp.md` pendientes antes de hoy.
+- Siguen pendientes de revisión, sin tocar en esta corrida: los 10 `Inbox/*_correlaciones-propuestas.tmp.md` existentes antes de hoy (2026-08-25, 08-31, 09-07, 09-21, 09-28, 09-30, 10-26, 11-02, 11-09, 11-16) y `Inbox/2026-08-31_1122_borradores-graduados.tmp.md`.
+
+**ATLAS regenerado:** no aplica — no se tocó `Conocimiento/`
+
+---
+
 ### 2026-11-18 12:00 — Jarvis tarda en responder: la escucha no detectaba el fin de la frase
 
 **Instrucción:** "la respuesta de Jarvis local se está demorando mucho en responder cuando le hablo. Analiza y verifica qué sucede" → "aplica"
