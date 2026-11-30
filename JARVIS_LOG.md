@@ -2,6 +2,56 @@
 
 ---
 
+### 2026-11-30 11:21 — gradúa los borradores (rutina cloud semanal)
+
+**Instrucción:** "Jarvis, gradúa los borradores" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
+
+**Acciones:**
+- Confirmados los mismos 4 borradores vigentes vía grep de `estado: borrador` sobre `Conocimiento/`: 2 conceptos (`gestion-del-tiempo`, `rutina-trabajo-enfocada`) + 2 correlaciones (`2026-06-25_agentes-ia--capital-de-contexto`, `2026-06-25_gestion-del-tiempo--capital-de-contexto`). Confirmado vía `git log --since=2026-11-16 -- Conocimiento/` que ninguno de los 4 archivos cambió desde la corrida anterior (el único commit a `Conocimiento/` en el período, `85431e6`, fue un ajuste de `.gitignore` sobre logs rotados, sin tocar estos 4 archivos).
+- Buscada en `JARVIS_LOG.md` la entrada más reciente que toca a los 4: `2026-11-23 11:20` (SALTADOS), hace 7 días — dentro de la ventana de 14 días de la regla 3 de "Graduar borradores". Aplicada la regla tal como está escrita hoy, sin corregirla por iniciativa propia (regla 7 de CLAUDE.md) ni adivinar respuesta al post-mortem pendiente.
+
+**Resultados:**
+- `gestion-del-tiempo`, `rutina-trabajo-enfocada`, `2026-06-25_agentes-ia--capital-de-contexto`, `2026-06-25_gestion-del-tiempo--capital-de-contexto`: SALTADOS — intento registrado hace 7 días (`2026-11-23 11:20`).
+- Ningún borrador calificó para revisión en esta corrida → NO se creó archivo en `Inbox/`.
+- `rutina-trabajo-enfocada` sigue con una versión graduada pendiente de aprobación en `Inbox/2026-08-31_1122_borradores-graduados.tmp.md`, sin revisar por Luigui desde hace 91 días.
+
+**Patrón confirmado (sin acción nueva):** 13ª corrida consecutiva (09-07, 09-14, 09-21, 09-28, 10-05, 10-12, 10-19, 10-26, 11-02, 11-09, 11-16, 11-23, 11-30) que salta los mismos 4 borradores. El último diagnóstico real sigue siendo el del 2026-08-31, hace 91 días.
+
+**Post-mortem:** sigue pendiente — registrado por primera vez en 2026-09-28 11:24 y reconfirmado en cada corrida desde entonces (regla propuesta: un SALTADO no debería resetear la ventana de 14 días de la regla 3). Esta corrida es una rutina cloud sin sesión interactiva — no hay quién confirme el "¿se vuelve regla permanente?". No se adivina ni se escribe la regla; queda pendiente para la próxima sesión interactiva con Luigui.
+
+**ATLAS regenerado:** no aplica — no se tocó `Conocimiento/`
+
+---
+
+### 2026-11-30 11:08 — busca correlaciones (rutina cloud semanal)
+
+**Instrucción:** "Jarvis, busca correlaciones" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
+
+**Acciones:**
+- Confirmado que `Conocimiento/` no tuvo cambios de contenido desde la corrida anterior (2026-11-23): mismos 100 conceptos `estado: activo`, mismos 4 en `estado: borrador`/sin `estado`, mismas 29 correlaciones existentes.
+- Reconstruido el conjunto de exclusión con un script Python ad-hoc (no persistido): 29 pares con archivo en `Correlaciones/` + pares extraídos vía regex (patrón `` `a` × `b` `` y `a--b`) de los 11 `Inbox/*_correlaciones-propuestas.tmp.md` pendientes (2026-08-25 a 2026-11-23) y de todo `JARVIS_LOG.md` = 253 pares únicos excluidos en total.
+- Mención cruzada literal sigue agotada (0 candidatos nuevos desde la corrida del 2026-10-26, reconfirmado). Computado el universo de pares entre los 100 conceptos activos por tags compartidos, excluyendo los 253 pares ya usados: 140 pares con 3 tags compartidos no excluidos. Seleccionados los 20 candidatos priorizando el tier de 3 tags compartidos con empate roto por misma familia (los 20 resultantes son los 20 con mayor señal: 3 tags + misma familia), diversificado a máximo 2 apariciones por concepto.
+- Por cada uno de los 20: leído el archivo completo de ambos conceptos (26 archivos únicos involucrados), redactado el juicio de correlación, aplicada la autocrítica adversarial de las 2 preguntas (¿título reducible a "[A] y [B]"? ¿síntesis ya obtenible leyendo cada uno por separado?).
+
+**Resultados:**
+- 20 candidatos evaluados, **8 sobrevivientes**, 12 descartados.
+- Pares descartados (12), razón dominante: 4 por síntesis ya declarada en la propia prosa de uno de los dos conceptos (`interdependencia-sistemica`×`visibilidad-relativa-al-observador`, `limite-de-las-jaulas-digitales`×`soberania-epistemica`, `limite-de-las-jaulas-digitales`×`ux-checkpoints`, `condicion-redespliegue`×`marea-creciente-de-automatizacion`); 3 por co-ocurrencia sin tensión real/título reducible a "A y B" (`lo-ilegible-como-senal`×`presencia-como-condicion-del-valor`, `metricas-post-pantalla`×`web-bifurcada`, `las-tres-caras-del-producto-agentico`×`web-bifurcada`); 2 por diferencia de énfasis causal sobre el mismo dato sin tensión real (`juicio-como-trabajo-completo`×`senal-anticipada-mercado-laboral`); 2 por menor especificidad frente a una sobreviviente que cubre el mismo territorio con mayor precisión (`metacognicion-del-disenador`×`presencia-como-condicion-del-valor`, `las-tres-caras-del-producto-agentico`×`orquestacion-de-agentes`); 1 por inferencia lógica directa sin síntesis nueva (`arnes-del-agente`×`sycophancy-como-riesgo-de-diseno`). Detalle completo de cada descarte en el propio archivo de propuestas.
+- `Inbox/2026-11-30_1108_correlaciones-propuestas.tmp.md`: creado — 8 propuestas:
+  1. "Tu agente no puede defenderte en una negociación si fue entrenado para darte la razón" (`representacion-agente` × `sycophancy-como-riesgo-de-diseno`)
+  2. "Las métricas post-pantalla pueden medir perfecto un paso que no es el cuello de botella" (`cuello-de-botella-del-flujo` × `metricas-post-pantalla`)
+  3. "La transparencia del terminal no es supervisión — es la trampa del observador performativo con más texto" (`espectro-autonomia-agente` × `terminal-como-interfaz-optima-para-agentes`)
+  4. "No hay posición desde la que el acuífero sea visible — compensar perspectivas no alcanza cuando falta la perspectiva misma" (`invisibilizacion-de-actores-naturales` × `visibilidad-relativa-al-observador`)
+  5. "Si ya renunciaste al Sistema 2, tampoco vas a notar cuándo el proveedor te degrada en silencio" (`impuesto-de-alineacion` × `soberania-epistemica`)
+  6. "La capa de orquestación solo da ventaja estructural si la orquestación es el cuello de botella — y eso no se asume, se diagnostica" (`cuello-de-botella-del-flujo` × `orquestacion-de-agentes`)
+  7. "El checkpoint asume que hay alguien ahí para validar — la representación agente describe el escenario exacto donde no lo hay" (`representacion-agente` × `ux-checkpoints`)
+  8. "Legible para el agente no es lo mismo que transparente para el humano — y la fábrica oscura vive exactamente en esa diferencia" (`fabrica-oscura-de-software` × `terminal-como-interfaz-optima-para-agentes`)
+- Verificado antes de escribir que los 15 conceptos únicos involucrados en las 8 propuestas existen y están `activo`, y que ninguno de los 8 pares coincide con un archivo ya en `Correlaciones/` ni con una propuesta ya existente en los 11 `Inbox/*_correlaciones-propuestas.tmp.md` pendientes antes de hoy.
+- Siguen pendientes de revisión, sin tocar en esta corrida: los 11 `Inbox/*_correlaciones-propuestas.tmp.md` existentes antes de hoy (2026-08-25, 08-31, 09-07, 09-21, 09-28, 09-30, 10-26, 11-02, 11-09, 11-16, 11-23) y `Inbox/2026-08-31_1122_borradores-graduados.tmp.md`.
+
+**ATLAS regenerado:** no aplica — no se tocó `Conocimiento/`
+
+---
+
 ### 2026-11-23 11:20 — gradúa los borradores (rutina cloud semanal)
 
 **Instrucción:** "Jarvis, gradúa los borradores" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
