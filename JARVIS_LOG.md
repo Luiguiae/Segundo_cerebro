@@ -2,6 +2,31 @@
 
 ---
 
+### 2026-12-04 01:30 — Profundizador-3 (rutina cloud)
+
+**Instrucción:** Tarea programada — profundizar CONCEPTO 3 del Scout 2026-12-04
+
+**Acciones:**
+- Leído Issue #195 "🔍 Scout 2026-12-04 — 6 candidatos"
+- Extraído CONCEPTO 3: `eval-como-expediente` (score 22/30)
+- Leído CONTEXTO_SEGUNDO_CEREBRO.md para referencias del vault
+- Lanzadas 3 búsquedas web por ejes de investigación
+- Construido .md completo con 5 fuentes verificadas
+- Enviado mail a luiguiavilae@gmail.com (Gmail messageId: 1a23ffcccd81beaf)
+
+**Ejes investigados:**
+- Eje 1: Cultura de leaderboards y Ley de Goodhart (2 fuentes: arXiv 2605.14164, Stabilarity Hub)
+- Eje 2: Evaluación trazable y basada en evidencia (2 fuentes: arXiv 2603.09821 One-Eval, TRIAGE/Diagnostics 2026)
+- Eje 3: VeriPhy como caso paradigmático (1 fuente directa: arXiv 2609.03153)
+
+**Resultados:**
+- `eval-como-expediente`: concepto profundizado con 5 fuentes — enviado por mail, pendiente instalación manual por Luigui
+- Concepto destino: `Conocimiento/Conceptos/ia/eval-como-expediente.md`
+
+**ATLAS regenerado:** no — concepto aún no instalado en vault
+
+---
+
 ### 2026-11-30 11:21 — gradúa los borradores (rutina cloud semanal)
 
 **Instrucción:** "Jarvis, gradúa los borradores" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
