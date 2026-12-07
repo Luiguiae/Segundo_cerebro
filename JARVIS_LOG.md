@@ -2,6 +2,31 @@
 
 ---
 
+### 2026-12-07 01:10 — Profundizador-1: producto-decidido-en-el-despliegue
+
+**Instrucción:** Rutina cloud `Profundizador-1` — profundiza CONCEPTO 1 del Issue del Scout y envía mail.
+
+**Acciones:**
+- Leído Issue #198 "🔍 Scout 2026-12-07 — 4 candidatos" del repo Luiguiae/Segundo_cerebro.
+- Extraído CONCEPTO 1: slug `producto-decidido-en-el-despliegue`, score 24/30, fuente Lenny's Newsletter/Podcast (Jack Gaul, Serval).
+- Leído `CONTEXTO_SEGUNDO_CEREBRO.md` para verificar conceptos existentes en `relacionado`.
+- Lanzadas 3 búsquedas web en paralelo:
+  - Eje 1: Modelo Serval sin PMs — confirmado por múltiples fuentes (Lenny's, BigGo Finance, Upstarts Media).
+  - Eje 2: Redistribución del juicio de producto hacia FDEs — evidencia de career guides y análisis de rol.
+  - Eje 3: Scope creep como failure mode sin PM — documentado en guías prácticas y análisis de riesgos.
+- Construido `.md` completo con 5 secciones + frontmatter vault-compatible (familia: producto, estado: borrador, 4 fuentes verificadas).
+- Enviado mail a luiguiavilae@gmail.com (Gmail MCP, message id: 1a24f3549753c544).
+
+**Resultados:**
+- Mail enviado: OK — Asunto: "🧠 Concepto listo: producto-decidido-en-el-despliegue — El producto se decide en el despliegue"
+- Concepto listo para instalar en: `Conocimiento/Conceptos/producto/producto-decidido-en-el-despliegue.md`
+- Fuentes sólidas encontradas: 4 (2+ por eje)
+- `relacionado` usa los 3 slugs de `conecta_con` del Scout: disenador-a-constructor, equipos-pequenos-alto-impacto, expertise-de-dominio-en-producto (no verificados contra vault — pendiente Gate 0 al instalar)
+
+**ATLAS regenerado:** no — concepto no instalado en vault (enviado por mail para revisión de Luigui)
+
+---
+
 ### 2026-11-30 11:21 — gradúa los borradores (rutina cloud semanal)
 
 **Instrucción:** "Jarvis, gradúa los borradores" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
