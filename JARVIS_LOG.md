@@ -2,6 +2,38 @@
 
 ---
 
+### 2026-12-07 11:25 — busca correlaciones (rutina cloud semanal)
+
+**Instrucción:** "Jarvis, busca correlaciones" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
+
+**Nota de orden:** la instrucción de esta rutina pedía ejecutar primero "busca correlaciones" y después "gradúa los borradores". La entrada de "gradúa los borradores" (abajo, `2026-12-07 11:18`) quedó registrada primero por una corrida anterior de esta misma sesión (commit `8e3b1eb`, antes de la compactación del contexto de esta conversación). Esta entrada completa el segundo comando pendiente de la rutina (`busca correlaciones`) sin repetir el de graduación, ya cerrado para esta semana.
+
+**Acciones:**
+- Confirmado que `Conocimiento/` no tuvo cambios desde la corrida anterior (2026-11-30): mismos 100 conceptos `estado: activo`, mismos 4 en `estado: borrador`, mismas 29 correlaciones existentes.
+- Reconstruido el conjunto de exclusión con un script Python ad-hoc (no persistido): 29 pares con archivo en `Correlaciones/` + pares extraídos vía regex (patrón `` `a` × `b` `` y `a--b`) de los 12 `Inbox/*_correlaciones-propuestas.tmp.md` pendientes (2026-08-25 a 2026-11-30) y de todo `JARVIS_LOG.md` = 241 pares únicos excluidos en total.
+- Mención cruzada literal sigue agotada (0 candidatos nuevos) — verificado con chequeo de substring exacto del slug de un concepto en el cuerpo del otro; una primera versión del script usaba coincidencia de palabras sueltas del slug y producía falsos positivos masivos, corregida antes de seleccionar candidatos. Computado el universo de pares entre los 100 conceptos activos por tags compartidos, excluyendo los 241 pares ya usados: 1.592 pares no excluidos — 121 con 3 tags compartidos. Priorizado el tier de 3 tags compartidos, diversificado a máximo 2 apariciones por concepto. Completados los 20 candidatos, todos del tier de 3 tags.
+- Por cada uno de los 20: leído el archivo completo de ambos conceptos (29 archivos únicos involucrados), redactado el juicio de correlación, aplicada la autocrítica adversarial de las 2 preguntas (¿título reducible a "[A] y [B]"? ¿síntesis ya obtenible leyendo cada uno por separado?).
+
+**Resultados:**
+- 20 candidatos evaluados, **9 sobrevivientes**, 11 descartados.
+- Pares descartados (11), razón dominante: 4 por síntesis ya declarada en la propia prosa de uno de los dos conceptos (`capital-de-contexto`×`el-moat-del-gusto`, `conocimiento-autoorganizado-por-llm`×`ia-sin-ecosistema`, `cultura-de-tinkering`×`feedback-que-escala`, y `arnes-del-agente`×`lo-ilegible-como-senal` por redundancia directa con un sobreviviente del mismo lote); 3 por mismo mecanismo visto a otra escala o en otro dominio sin contradicción real (`arquitectura-de-inteligencia`×`orquestacion-de-agentes`, `capital-de-contexto`×`expertise-de-dominio-en-producto`, `costo-marginal-cero-como-disruptor`×`fabrica-oscura-de-software`); 1 por síntesis obvia/predecible (`arquitectura-de-inteligencia`×`legibilidad-de-maquina`); 2 por co-ocurrencia sin tensión real (`autoautomatizacion-del-disenador`×`ia-como-filtro-de-entrada`, `copiloto-de-producto`×`las-tres-caras-del-producto-agentico`); 1 por menor especificidad frente a un sobreviviente que cubre el mismo territorio (`comprehension-debt`×`expertise-de-dominio-en-producto`). Detalle completo de cada descarte en el propio archivo de propuestas.
+- `Inbox/2026-12-07_1108_correlaciones-propuestas.tmp.md`: creado — 9 propuestas:
+  1. "El arnés exige que codifiques la regla — el moat del gusto vive exactamente en lo que todavía no es regla" (`arnes-del-agente` × `el-moat-del-gusto`)
+  2. "La fábrica oscura concentra el juicio en la spec — pero nadie está practicando el juicio que esa spec necesitará mañana" (`autoautomatizacion-del-disenador` × `fabrica-oscura-de-software`)
+  3. "Cuando el estándar que quieres definir caduca en tres meses, 'claridad antes de velocidad' necesita redefinir qué es la claridad" (`claridad-antes-de-velocidad` × `pmf-perecedero`)
+  4. "El wiki que Karpathy deja diseñar al LLM es el caso que la ingeniería agéntica advierte que no hay que delegar" (`conocimiento-autoorganizado-por-llm` × `ingenieria-agentica`)
+  5. "El copiloto que nunca mide cuánto tarda en reaccionar no sabe si sigue siendo copiloto o ya es observador" (`copiloto-de-producto` × `espectro-autonomia-agente`)
+  6. "El checkpoint confía en que el output se vea mal cuando está mal — la corrupción silenciosa demuestra que no es así" (`corrupcion-silenciosa-por-delegacion` × `ux-checkpoints`)
+  7. "El moat de fricción no solo colapsa — puede convertirse en una negociación agente-contra-agente para defenderlo" (`costo-marginal-cero-como-disruptor` × `las-tres-caras-del-producto-agentico`)
+  8. "El +24% de PRs mergeados por el agente de terminal no dice si el cuello de botella se movió o solo se escondió" (`cuello-de-botella-del-flujo` × `terminal-como-interfaz-optima-para-agentes`)
+  9. "Volver a ser 'cliente servido' no es volver al agente de viajes — es perder la fricción dialógica que ese agente humano sí tenía" (`de-usuario-a-cliente-servido` × `soberania-epistemica`)
+- Verificado antes de escribir que los 18 conceptos únicos involucrados en las 9 propuestas existen y están `activo`, y que ninguno de los 9 pares coincide con un archivo ya en `Correlaciones/` ni con una propuesta ya existente en los 12 `Inbox/*_correlaciones-propuestas.tmp.md` pendientes antes de hoy.
+- Siguen pendientes de revisión, sin tocar en esta corrida: los 12 `Inbox/*_correlaciones-propuestas.tmp.md` existentes antes de hoy (2026-08-25, 08-31, 09-07, 09-21, 09-28, 09-30, 10-26, 11-02, 11-09, 11-16, 11-23, 11-30) y `Inbox/2026-08-31_1122_borradores-graduados.tmp.md`.
+
+**ATLAS regenerado:** no aplica — no se tocó `Conocimiento/`
+
+---
+
 ### 2026-12-07 11:18 — gradúa los borradores (rutina cloud semanal)
 
 **Instrucción:** "Jarvis, gradúa los borradores" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
