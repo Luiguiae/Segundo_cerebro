@@ -2,6 +2,28 @@
 
 ---
 
+### 2026-12-08 06:15 — Profundizador-1 (rutina cloud)
+
+**Instrucción:** Profundizador automatizado — CONCEPTO 1 del Issue Scout 2026-12-08 (#199)
+
+**Acciones:**
+- Leído Issue #199 "🔍 Scout 2026-12-08 — 6 candidatos"
+- Extraído CONCEPTO 1: `gusto-como-costo-del-software` (score: 25/30)
+- Verificados slugs de `relacionado`: `el-moat-del-gusto` ✅ · `costo-marginal-cero-como-disruptor` ✅ · `vibe-coding` ✅
+- Leído `Plantillas/taxonomia.md` y `CONTEXTO_SEGUNDO_CEREBRO.md`
+- 3 ejes investigados con búsquedas web extendidas
+- .md construido (Gen-4: secciones Datos y evidencia + Ejes investigados)
+- Mail enviado a luiguiavilae@gmail.com (id: 1a2545bf1eedc9d3)
+
+**Resultados:**
+- `gusto-como-costo-del-software`: pendiente revisión de Luigui — entregado por mail, no instalado
+- Ejes: (1) Christensen reencuadrado como teoría de costos — 3 fuentes; (2) gusto como costo medible — 3 fuentes, 1 empírica (Nielsen n=1025); (3) sustitución SaaS por software específico — 3 fuentes
+- Fuentes clave: a16z "The Innovator's DiLLMa" (Danko), CNBC software stocks, Jakob Nielsen UX Roundup, SaaSUltra/McKinsey 32%, Deep Signal SaaS repricing
+
+**ATLAS regenerado:** no — no hubo escritura en vault
+
+---
+
 ### 2026-12-07 11:25 — busca correlaciones (rutina cloud semanal)
 
 **Instrucción:** "Jarvis, busca correlaciones" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
