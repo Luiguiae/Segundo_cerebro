@@ -2,6 +2,37 @@
 
 ---
 
+### 2026-12-11 02:34 — Profundizador-3 (rutina cloud automática)
+
+**Instrucción:** Rutina `profundizador-3` — profundizar CONCEPTO 3 del TOP 3 del Scout diario y enviar mail.
+
+**Acciones:**
+- Leído Issue #202 "🔍 Scout 2026-12-11 — 5 candidatos" en GitHub.
+- Extraído CONCEPTO 3: `orquestador-agnostico-de-modelo` (score 19/30, categoría ia).
+- Leído `CONTEXTO_SEGUNDO_CEREBRO.md` para verificar slugs existentes en `relacionado:`.
+- Verificado que los 3 slugs de `conecta_con` existen en el vault: `inteligencia-como-utilidad` ✓, `orquestacion-de-agentes` ✓, `capital-de-contexto` ✓.
+- Lanzadas 3 búsquedas web en paralelo (ejes: estrategia Google / contexto como moat / riesgo para equipos pequeños).
+- Construido `.md` completo con Gate 0 (estructura) y Gate 1+2 (rúbrica) aplicados: APROBADO.
+- Enviado mail a luiguiavilae@gmail.com con el `.md` adjunto y pegado en el cuerpo.
+
+**Resultados:**
+- `orquestador-agnostico-de-modelo.md`: APROBADO — 6 fuentes, 3 ejes investigados, 5 datos con respaldo, tensiones explícitas.
+- Mail enviado: ID `1a26409884ef2640`, asunto "🧠 Concepto listo: orquestador-agnostico-de-modelo — El orquestador agnóstico de modelo".
+- Archivo adjunto: `orquestador-agnostico-de-modelo.md` + contenido completo en cuerpo HTML.
+- Instalar en: `Conocimiento/Conceptos/ia/orquestador-agnostico-de-modelo.md` (decisión de Luigui).
+
+**Fuentes utilizadas:**
+- Google Cloud Blog (2026-12) — Gemini agent en Workspace con soporte a Claude/GPT
+- FourWeekMBA — orquestación como moat
+- Ken Huang / Substack — "Ten Moats of the Agentic AI Economy"
+- Zylos AI (2026-04) — fragmentación del ecosistema de agentes, MCP y A2A como estándares de portabilidad
+- Gorilla Logic (2026) — lock-in como riesgo estratégico
+- Interlock (2026) — umbral de construcción interna para equipos pequeños
+
+**ATLAS regenerado:** no aplica — no se escribió en `Conocimiento/`
+
+---
+
 ### 2026-12-07 11:25 — busca correlaciones (rutina cloud semanal)
 
 **Instrucción:** "Jarvis, busca correlaciones" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
