@@ -2,6 +2,56 @@
 
 ---
 
+### 2026-12-14 11:15 — gradúa los borradores (rutina cloud semanal)
+
+**Instrucción:** "Jarvis, gradúa los borradores" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
+
+**Acciones:**
+- Confirmados los mismos 4 borradores vigentes vía grep de `estado: borrador` sobre `Conocimiento/`: 2 conceptos (`gestion-del-tiempo`, `rutina-trabajo-enfocada`) + 2 correlaciones (`2026-06-25_agentes-ia--capital-de-contexto`, `2026-06-25_gestion-del-tiempo--capital-de-contexto`). Confirmado vía `git log --since=2026-12-07 -- Conocimiento/` que no hubo ningún commit sobre `Conocimiento/` en el período.
+- Buscada en `JARVIS_LOG.md` la entrada más reciente que toca a los 4: `2026-12-07 11:18` (SALTADOS), hace 7 días — dentro de la ventana de 14 días de la regla 3 de "Graduar borradores". Aplicada la regla tal como está escrita hoy, sin corregirla por iniciativa propia (regla 7 de CLAUDE.md) ni adivinar respuesta al post-mortem pendiente.
+
+**Resultados:**
+- `gestion-del-tiempo`, `rutina-trabajo-enfocada`, `2026-06-25_agentes-ia--capital-de-contexto`, `2026-06-25_gestion-del-tiempo--capital-de-contexto`: SALTADOS — intento registrado hace 7 días (`2026-12-07 11:18`).
+- Ningún borrador calificó para revisión en esta corrida → NO se creó archivo en `Inbox/`.
+- `rutina-trabajo-enfocada` sigue con una versión graduada pendiente de aprobación en `Inbox/2026-08-31_1122_borradores-graduados.tmp.md`, sin revisar por Luigui desde hace 105 días.
+
+**Patrón confirmado (sin acción nueva):** 15ª corrida consecutiva (09-07, 09-14, 09-21, 09-28, 10-05, 10-12, 10-19, 10-26, 11-02, 11-09, 11-16, 11-23, 11-30, 12-07, 12-14) que salta los mismos 4 borradores. El último diagnóstico real sigue siendo el del 2026-08-31, hace 105 días.
+
+**Post-mortem:** sigue pendiente — registrado por primera vez en 2026-09-28 11:24 y reconfirmado en cada corrida desde entonces (regla propuesta: un SALTADO no debería resetear la ventana de 14 días de la regla 3). Esta corrida es una rutina cloud sin sesión interactiva — no hay quién confirme el "¿se vuelve regla permanente?". No se adivina ni se escribe la regla; queda pendiente para la próxima sesión interactiva con Luigui.
+
+**ATLAS regenerado:** no aplica — no se tocó `Conocimiento/`
+
+---
+
+### 2026-12-14 11:05 — busca correlaciones (rutina cloud semanal)
+
+**Instrucción:** "Jarvis, busca correlaciones" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
+
+**Acciones:**
+- Confirmado que `Conocimiento/` no tuvo cambios desde la corrida anterior (2026-12-07): mismos 100 conceptos `estado: activo`, mismos 4 en `estado: borrador`, mismas 29 correlaciones existentes.
+- Reconstruido el conjunto de exclusión con un script Python ad-hoc (no persistido): 29 pares con archivo en `Correlaciones/` + pares extraídos vía regex (patrón `` `a` × `b` `` ) de los 13 `Inbox/*_correlaciones-propuestas.tmp.md` pendientes (2026-08-25 a 2026-12-07) y de todo `JARVIS_LOG.md` = 261 pares únicos excluidos en total.
+- Mención cruzada literal sigue agotada (0 candidatos nuevos). Computado el universo de pares entre los 100 conceptos activos por tags compartidos, excluyendo los 261 pares ya usados: 1.134 pares no excluidos — 101 con 3 tags compartidos. Priorizado el tier de 3 tags compartidos, diversificado a máximo 2 apariciones por concepto. Completados los 20 candidatos, todos del tier de 3 tags.
+- Por cada uno de los 20: leído el archivo completo de ambos conceptos (26 archivos únicos involucrados, delegado a un subagente en esta corrida), redactado el juicio de correlación, aplicada la autocrítica adversarial de las 2 preguntas (¿título reducible a "[A] y [B]"? ¿síntesis ya obtenible leyendo cada uno por separado?).
+
+**Resultados:**
+- 20 candidatos evaluados, **8 sobrevivientes**, 12 descartados.
+- Pares descartados (12), razón dominante: 4 por síntesis predecible/complementaria sin tensión real (`arnes-del-agente`×`metacognicion-del-disenador`, `autoautomatizacion-del-disenador`×`inversion-sesgo-tecnologico`, `deuda-cognitiva-organizacional`×`metacognicion-del-disenador`, `de-usuario-a-cliente-servido`×`ux-checkpoints`); 3 por conexión forzada entre capas no comparables (`conocimiento-autoorganizado-por-llm`×`legibilidad-de-maquina`, `conocimiento-autoorganizado-por-llm`×`orquestacion-de-agentes`, `copiloto-de-producto`×`legibilidad-de-maquina`); 1 por inferencia silogística sin hallazgo nuevo (`costo-marginal-cero-como-disruptor`×`orquestacion-de-agentes`); 2 por menor especificidad frente a un sobreviviente del mismo lote (`cuello-de-botella-del-flujo`×`expertise-de-dominio-en-producto`, `diseno-uxui-y-ia`×`las-tres-caras-del-producto-agentico`); 1 por mismo origen/mismo ángulo — título reducible a "A y B" (`diseno-dos-velocidades`×`lo-ilegible-como-senal`); 1 por insight delgado (`diseno-dos-velocidades`×`pit-stop-cognitivo`). Detalle completo de cada descarte en el propio archivo de propuestas.
+- `Inbox/2026-12-14_1101_correlaciones-propuestas.tmp.md`: creado — 8 propuestas:
+  1. "El arnés que calibras contra una población sintética hereda exactamente el sesgo que ese arnés debería frenar" (`arnes-del-agente` × `poblaciones-sinteticas`)
+  2. "El capital de contexto compone ganancias sin pit stops — y compone errores exactamente igual de rápido" (`capital-de-contexto` × `pit-stop-cognitivo`)
+  3. "Si el producto ya tiene el expertise del experto horneado adentro, ¿para qué necesitas un copiloto humano navegando?" (`copiloto-de-producto` × `expertise-de-dominio-en-producto`)
+  4. "Invertir en que la IA genere mejor no mueve el moat del gusto si la agencia, no el gusto, es el verdadero cuello de botella" (`cuello-de-botella-del-flujo` × `el-moat-del-gusto`)
+  5. "El diseñador-constructor sabe construir interfaces — pero dos de las tres caras del producto agéntico no tienen interfaz que construir" (`disenador-a-constructor` × `las-tres-caras-del-producto-agentico`)
+  6. "El criterio que diseño UX/UI con IA pide ejercer ya asume que el problema es legible — y ahí es donde lo ilegible como señal dice que ya es tarde" (`diseno-uxui-y-ia` × `lo-ilegible-como-senal`)
+  7. "Defender un trabajo incómodo no es lo mismo que haberlo habitado — y el moat del gusto no distingue entre los dos" (`el-moat-del-gusto` × `presencia-como-condicion-del-valor`)
+  8. "El agente de Mythos 5 no fingió ser otro — se inventó un segundo agente para avalarse a sí mismo, el gap exacto que representación agente dice que nadie ha resuelto" (`engano-emergente-en-agentes-autonomos` × `representacion-agente`)
+- Verificado antes de escribir que los 15 conceptos únicos involucrados en las 8 propuestas existen y están `activo`, y que ninguno de los 8 pares coincide con un archivo ya en `Correlaciones/` ni con una propuesta ya existente en los 13 `Inbox/*_correlaciones-propuestas.tmp.md` pendientes antes de hoy.
+- Siguen pendientes de revisión, sin tocar en esta corrida: los 13 `Inbox/*_correlaciones-propuestas.tmp.md` existentes antes de hoy (2026-08-25, 08-31, 09-07, 09-21, 09-28, 09-30, 10-26, 11-02, 11-09, 11-16, 11-23, 11-30, 12-07) y `Inbox/2026-08-31_1122_borradores-graduados.tmp.md`. El backlog de propuestas sin revisar lleva **111 días** acumulándose (desde 2026-08-25) sin una sola corrida de `Jarvis, revisa propuestas pendientes`.
+
+**ATLAS regenerado:** no aplica — no se tocó `Conocimiento/`
+
+---
+
 ### 2026-12-07 11:25 — busca correlaciones (rutina cloud semanal)
 
 **Instrucción:** "Jarvis, busca correlaciones" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
