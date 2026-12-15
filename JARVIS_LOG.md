@@ -2,6 +2,32 @@
 
 ---
 
+### 2026-12-15 07:10 — Profundizador-2: profundización de CONCEPTO 2 del Scout
+
+**Instrucción:** Rutina automática `profundizador-2` — profundiza CONCEPTO 2 del Issue Scout del día.
+
+**Acciones:**
+- Leído Issue #206 "🔍 Scout 2026-12-15 — 5 candidatos" del repo Luiguiae/Segundo_cerebro
+- Extraído CONCEPTO 2: slug `mas-inicios-no-mas-cierres` (score 21/30)
+- Leído CONTEXTO_SEGUNDO_CEREBRO.md para slugs relacionados
+- Lanzadas 3 búsquedas web + 1 búsqueda adicional de verificación (4 ejes):
+  - Eje 1: RCT de Anthropic (WP 2026-03, Lyttelton, Massenkoff, Wilmers) — diseño, muestra, hallazgos
+  - Eje 2: Cuello de botella desplazado en equipos de software (Faros AI 2026, Harvard WP ~726K workers)
+  - Eje 3: Paradoja de productividad AI a escala (METR RCT, campo 4,867 devs, arXiv 2605.11350)
+  - Verificación: muestra exacta del paper Anthropic (400 vs. 963 — "963" no encontrado en ninguna fuente)
+- Construido .md completo con 5 secciones + fuentes verificadas
+- Enviado mail a luiguiavilae@gmail.com (Gmail MCP) — ID mensaje: 1a2788d3847aee23
+
+**Resultados:**
+- Concepto `mas-inicios-no-mas-cierres`: LISTO — entregado en mail para revisión antes de instalar
+- Fuentes encontradas: 5 (2 en Eje 1, 2 en Eje 2, 1 en Eje 3; fuente principal Anthropic.com)
+- Discrepancia no resuelta: muestra "963" del Issue vs. "~960" / "400+560" en fuentes — verificar contra PDF WP 2026-03
+- Nota de schema: `fuentes:` (plural) incluido en YAML — Gate 0 prohíbe `fuente` singular; decidir si `fuentes` lista se acepta
+
+**ATLAS regenerado:** no — no se escribieron archivos en vault (modo normal: solo mail)
+
+---
+
 ### 2026-12-14 11:15 — gradúa los borradores (rutina cloud semanal)
 
 **Instrucción:** "Jarvis, gradúa los borradores" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
