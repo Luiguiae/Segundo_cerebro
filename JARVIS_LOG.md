@@ -2,6 +2,32 @@
 
 ---
 
+### 2026-12-17 02:00 — Profundizador-2 (rutina cloud)
+
+**Instrucción:** Rutina automatizada profundizador-2 — profundiza CONCEPTO 2 del Issue Scout 2026-12-17
+
+**Acciones:**
+- Leído Issue #208 (Scout 2026-12-17) — extraído CONCEPTO 2: el-llm-como-autocrata-del-sistema
+- Leído CONTEXTO_SEGUNDO_CEREBRO.md — verificados slugs relacionados (3/3 existen en Conceptos/)
+- Lanzadas búsquedas web por 3 ejes de investigación
+- Construido .md completo (Gate 0 + Gen-4 con fuentes, 6 fuentes en frontmatter)
+- Mail enviado a luiguiavilae@gmail.com (id: 1a282d1bfc83e068)
+
+**Resultados:**
+- Concepto el-llm-como-autocrata-del-sistema: listo para instalar (estado: borrador — pendiente revisión de Luigui)
+- Instalar en: Conocimiento/Conceptos/diseno/el-llm-como-autocrata-del-sistema.md
+- Score Scout original: 19/30
+- 3 ejes investigados, 6 fuentes en frontmatter, 2 fuentes sólidas por eje
+
+**Ejes investigados:**
+1. Gobernanza de design systems distribuidos y modos de fallo — 2 fuentes sólidas
+2. LLM como mediador y concentración infraestructural de poder — 2 fuentes sólidas
+3. La IA empuja el diseño hacia trabajo individual — 2 fuentes sólidas (AI in Design 2026: 5%→20% colaboración reducida, 4× en un año)
+
+**ATLAS regenerado:** no — concepto no instalado aún (pendiente revisión manual de Luigui)
+
+---
+
 ### 2026-12-14 11:15 — gradúa los borradores (rutina cloud semanal)
 
 **Instrucción:** "Jarvis, gradúa los borradores" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
