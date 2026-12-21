@@ -2,6 +2,47 @@
 
 ---
 
+### 2026-12-21 11:05 — busca correlaciones (rutina cloud semanal)
+
+**Instrucción:** "Jarvis, busca correlaciones" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
+
+**Acciones:**
+- Confirmado que `Conocimiento/` no tuvo cambios desde la corrida anterior (2026-12-07/2026-12-14): mismos 100 conceptos `estado: activo`, mismos 2 conceptos + 2 correlaciones en `estado: borrador`, mismas 29 correlaciones existentes.
+- Reconstruido el conjunto de exclusión con script Python ad-hoc (no persistido): 311 pares — 29 de `Correlaciones/` + 232 extraídos de los 14 `Inbox/*_correlaciones-propuestas.tmp.md` pendientes (2026-08-25 a 2026-12-14, sobrevivientes y descartados) + 268 mencionados en `JARVIS_LOG.md` (unión tras dedupe: 311).
+- Búsqueda de mención cruzada literal (slug de un concepto dentro del cuerpo de otro) sobre los 100 activos, excluyendo el conjunto anterior: **0 hits**, igual que la corrida del 2026-12-14. Sin concepto nuevo en el vault, el resultado no podía cambiar.
+- Construido el pool por señal de tags: 1,114 pares con ≥2 tags compartidos; acotado a 81 pares con ≥3 tags compartidos (señal más fuerte tras agotar mención cruzada). Seleccionados 20 candidatos priorizando cobertura cero (ninguno de los dos conceptos aparece todavía en una correlación existente) y diversificando por concepto (máx. 3 apariciones cada uno).
+- Leídos los 18 conceptos únicos involucrados en los 20 candidatos. Aplicada autocrítica adversarial de 2 preguntas a cada uno.
+
+**Resultados:**
+- `Inbox/2026-12-21_1101_correlaciones-propuestas.tmp.md`: creado — 8 sobrevivientes, 12 descartados (detalle de razones en el propio archivo). Sobrevivientes: `presencia-como-condicion-del-valor`×`diseno-uxui-y-ia`, `lo-ilegible-como-senal`×`el-moat-del-gusto`, `el-moat-del-gusto`×`las-tres-caras-del-producto-agentico`, `restriccion-de-tiempo-como-ventaja`×`pmf-perecedero`, `pmf-perecedero`×`legibilidad-de-maquina`, `las-tres-caras-del-producto-agentico`×`representacion-agente`, `ia-sin-ecosistema`×`legibilidad-de-maquina`, `llm-como-motor-de-plausibilidad`×`paradoja-de-la-confianza-y-adopcion`.
+
+**Nota de acumulación (sin acción nueva):** con esta corrida son **15 archivos `*_correlaciones-propuestas.tmp.md`** pendientes de revisión en `Inbox/` (2026-08-25 a 2026-12-21), ninguno revisado por Luigui. El primero tiene 118 días sin respuesta. El loop de "Buscar correlaciones" → "Revisa propuestas pendientes" no se está cerrando — esta rutina no ejecuta "revisa propuestas pendientes" (fuera de su alcance) ni puede diagnosticar la causa; solo la deja registrada.
+
+**ATLAS regenerado:** no aplica — no se tocó `Conocimiento/`
+
+---
+
+### 2026-12-21 11:10 — gradúa los borradores (rutina cloud semanal)
+
+**Instrucción:** "Jarvis, gradúa los borradores" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
+
+**Acciones:**
+- Confirmados los mismos 4 borradores vigentes vía grep de `estado: borrador` sobre `Conocimiento/`: 2 conceptos (`gestion-del-tiempo`, `rutina-trabajo-enfocada`) + 2 correlaciones (`2026-06-25_agentes-ia--capital-de-contexto`, `2026-06-25_gestion-del-tiempo--capital-de-contexto`). Confirmado vía `git log --since=2026-12-07 -- Conocimiento/` que no hubo ningún commit sobre `Conocimiento/` en el período.
+- Buscada en `JARVIS_LOG.md` la entrada más reciente que toca a los 4: `2026-12-14 11:15` (SALTADOS), hace 7 días — dentro de la ventana de 14 días de la regla 3 de "Graduar borradores". Aplicada la regla tal como está escrita hoy, sin corregirla por iniciativa propia (regla 7 de CLAUDE.md) ni adivinar respuesta al post-mortem pendiente.
+
+**Resultados:**
+- `gestion-del-tiempo`, `rutina-trabajo-enfocada`, `2026-06-25_agentes-ia--capital-de-contexto`, `2026-06-25_gestion-del-tiempo--capital-de-contexto`: SALTADOS — intento registrado hace 7 días (`2026-12-14 11:15`).
+- Ningún borrador calificó para revisión en esta corrida → NO se creó archivo en `Inbox/`.
+- `rutina-trabajo-enfocada` sigue con una versión graduada pendiente de aprobación en `Inbox/2026-08-31_1122_borradores-graduados.tmp.md`, sin revisar por Luigui desde hace 112 días.
+
+**Patrón confirmado (sin acción nueva):** 16ª corrida consecutiva (09-07, 09-14, 09-21, 09-28, 10-05, 10-12, 10-19, 10-26, 11-02, 11-09, 11-16, 11-23, 11-30, 12-07, 12-14, 12-21) que salta los mismos 4 borradores. El último diagnóstico real sigue siendo el del 2026-08-31, hace 112 días.
+
+**Post-mortem:** sigue pendiente — registrado por primera vez en 2026-09-28 11:24 y reconfirmado en cada corrida desde entonces (regla propuesta: un SALTADO no debería resetear la ventana de 14 días de la regla 3). Esta corrida es una rutina cloud sin sesión interactiva — no hay quién confirme el "¿se vuelve regla permanente?". No se adivina ni se escribe la regla; queda pendiente para la próxima sesión interactiva con Luigui.
+
+**ATLAS regenerado:** no aplica — no se tocó `Conocimiento/`
+
+---
+
 ### 2026-12-14 11:15 — gradúa los borradores (rutina cloud semanal)
 
 **Instrucción:** "Jarvis, gradúa los borradores" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
