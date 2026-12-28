@@ -2,6 +2,48 @@
 
 ---
 
+### 2026-12-28 11:06 — busca correlaciones (rutina cloud semanal)
+
+**Instrucción:** "Jarvis, busca correlaciones" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
+
+**Acciones:**
+- Confirmado que `Conocimiento/` no tuvo cambios desde la corrida anterior (2026-12-21): mismos 100 conceptos `estado: activo`, mismos 2 conceptos + 2 correlaciones en `estado: borrador`, mismas 29 correlaciones existentes. Detectados además, al recorrer `Conocimiento/Conceptos/`, 2 archivos sin campo `estado:` (`diseno-multiinteligencia`, `criterio-transferible-vs-respuesta-memorizada`) — ya conocido y documentado en el commit `2724d3e` ("siguen fallando Gate 0 hasta resolver el schema"), fuera de alcance de este comando (solo lee `estado: activo`), no se tocaron.
+- Reconstruido el conjunto de exclusión con script Python ad-hoc (no persistido): 29 pares de `Correlaciones/` + 103 pares extraídos de los 15 `Inbox/*_correlaciones-propuestas.tmp.md` pendientes (2026-08-25 a 2026-12-21) + 242 pares mencionados en `JARVIS_LOG.md` + 260 pares ya declarados en el campo `relacionado` de los propios conceptos (unión tras dedupe: 459 pares).
+- **Corrección de bug:** el script de corridas anteriores solo leía `relacionado: [a, b]` en formato inline YAML; no detectaba el formato multi-línea (`relacionado:\n  - a\n  - b`), usado por varios archivos. Corregido para esta corrida — explica por qué la mención cruzada, agotada desde 2026-11-02, dio resultado distinto de cero esta vez.
+- Mención cruzada literal (slug de un concepto dentro del cuerpo de otro, excluyendo frontmatter) sobre los 100 activos, excluyendo el conjunto anterior ya corregido: **2 hits** — `autoautomatizacion-del-disenador`×`automatizacion-vs-ampliacion` y `autoautomatizacion-del-disenador`×`juicio-como-trabajo-completo`. Ambos descartados sin redactar borrador completo: el propio archivo `autoautomatizacion-del-disenador.md` ya desarrolla las dos tensiones en párrafos completos dentro de su sección "Tensiones y límites" — restatement, no hallazgo nuevo.
+- Agotada la mención cruzada nueva, construido el pool por tags compartidos: 60 pares con ≥3 tags compartidos tras excluir el conjunto de 459. Seleccionados 20 candidatos priorizando cobertura cero (ninguno de los dos conceptos aparece todavía en una correlación existente) y diversificando por concepto (máx. 3 apariciones cada uno) — delegado a un subagente fork para lectura de los 22 conceptos únicos involucrados y redacción, con instrucción explícita de aplicar la autocrítica adversarial de 2 preguntas más un tercer chequeo (si la tensión ya está articulada en la sección de Tensiones y límites de uno de los dos conceptos, descartar igual que mención cruzada).
+
+**Resultados:**
+- `Inbox/2026-12-28_1106_correlaciones-propuestas.tmp.md`: creado — 9 sobrevivientes de 20 candidatos por tags (más 2 de mención cruzada, descartados ambos). Sobrevivientes: `metricas-post-pantalla`×`restriccion-de-tiempo-como-ventaja`, `las-tres-caras-del-producto-agentico`×`limite-de-las-jaulas-digitales`, `orquestacion-de-agentes`×`representacion-agente`, `poblaciones-sinteticas`×`representacion-agente`, `impuesto-de-alineacion`×`orquestacion-de-agentes`, `ingenieria-agentica`×`legibilidad-de-maquina`, `engano-emergente-en-agentes-autonomos`×`seguridad-asimetrica-de-modelos-abiertos`, `presupuesto-ia-como-restriccion`×`riesgo-geopolitico-del-modelo`, `presencia-como-condicion-del-valor`×`sycophancy-como-riesgo-de-diseno`.
+- 1 descarte notable por bug corregido: `design-system-como-api-para-agentes`×`legibilidad-de-maquina` no era candidato nuevo — ya estaba en el `relacionado:` multi-línea de `design-system-como-api-para-agentes`, invisible al script de corridas anteriores. Detalle completo de los 13 descartes en el propio archivo de propuestas.
+
+**Nota de acumulación (sin acción nueva):** con esta corrida son **16 archivos `*_correlaciones-propuestas.tmp.md`** pendientes de revisión en `Inbox/` (2026-08-25 a 2026-12-28), ninguno revisado por Luigui. El primero tiene 125 días sin respuesta. Esta rutina no ejecuta "revisa propuestas pendientes" (fuera de su alcance); solo lo deja registrado.
+
+**ATLAS regenerado:** no aplica — no se tocó `Conocimiento/`
+
+---
+
+### 2026-12-28 11:10 — gradúa los borradores (rutina cloud semanal)
+
+**Instrucción:** "Jarvis, gradúa los borradores" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
+
+**Acciones:**
+- Confirmados los mismos 4 borradores vigentes vía grep de `estado: borrador` sobre `Conocimiento/`: 2 conceptos (`gestion-del-tiempo`, `rutina-trabajo-enfocada`) + 2 correlaciones (`2026-06-25_agentes-ia--capital-de-contexto`, `2026-06-25_gestion-del-tiempo--capital-de-contexto`). Confirmado vía `git log --since=2026-12-21 -- Conocimiento/` que no hubo ningún commit sobre `Conocimiento/` en el período.
+- Buscada en `JARVIS_LOG.md` la entrada más reciente que toca a los 4: `2026-12-21 11:10` (SALTADOS), hace 7 días — dentro de la ventana de 14 días de la regla 3 de "Graduar borradores". Aplicada la regla tal como está escrita hoy, sin corregirla por iniciativa propia (regla 7 de CLAUDE.md) ni adivinar respuesta al post-mortem pendiente.
+
+**Resultados:**
+- `gestion-del-tiempo`, `rutina-trabajo-enfocada`, `2026-06-25_agentes-ia--capital-de-contexto`, `2026-06-25_gestion-del-tiempo--capital-de-contexto`: SALTADOS — intento registrado hace 7 días (`2026-12-21 11:10`).
+- Ningún borrador calificó para revisión en esta corrida → NO se creó archivo en `Inbox/`.
+- `rutina-trabajo-enfocada` sigue con una versión graduada pendiente de aprobación en `Inbox/2026-08-31_1122_borradores-graduados.tmp.md`, sin revisar por Luigui desde hace 119 días.
+
+**Patrón confirmado (sin acción nueva):** 17ª corrida consecutiva (09-07, 09-14, 09-21, 09-28, 10-05, 10-12, 10-19, 10-26, 11-02, 11-09, 11-16, 11-23, 11-30, 12-07, 12-14, 12-21, 12-28) que salta los mismos 4 borradores. El último diagnóstico real sigue siendo el del 2026-08-31, hace 119 días. Con esta corrida, el post-mortem pendiente abajo lleva **13 semanas consecutivas** sin que exista una sesión interactiva donde Luigui pueda responderlo.
+
+**Post-mortem:** sigue pendiente — registrado por primera vez en 2026-09-28 11:24 y reconfirmado en cada corrida desde entonces (regla propuesta: un SALTADO no debería resetear la ventana de 14 días de la regla 3). Esta corrida es una rutina cloud sin sesión interactiva — no hay quién confirme el "¿se vuelve regla permanente?". No se adivina ni se escribe la regla; queda pendiente para la próxima sesión interactiva con Luigui.
+
+**ATLAS regenerado:** no aplica — no se tocó `Conocimiento/`
+
+---
+
 ### 2026-12-21 11:05 — busca correlaciones (rutina cloud semanal)
 
 **Instrucción:** "Jarvis, busca correlaciones" (disparado por la rutina `vault-correlaciones-y-graduacion-semanal`)
